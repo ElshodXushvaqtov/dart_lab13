@@ -3,4 +3,5 @@ analyzer:
     - build/**
     - web/**
     - macos/**
+    - firebase_check/**
 include: package:flutter_lints/flutter.yaml

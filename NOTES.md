@@ -118,4 +118,4 @@ The cause is the missing `_controller.dispose()` line. The screen was closed whi
 
 ## Part 6 · Firebase (individual)
 
-Done in a separate project, `firebase_check`, in its own repository (tag `p6-firebase`). Firebase project: `dartlab13`, platform: Web.
+Done in a separate project in the `firebase_check/` folder of this repository (tag `p6-firebase`). Firebase project: `dartlab13`, platform: Web.
