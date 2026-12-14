@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_lab/demos/explicit_demo.dart';
 import 'package:motion_lab/demos/implicit_demo.dart';
+import 'package:motion_lab/demos/staggered_demo.dart';
 import 'package:motion_lab/main.dart';
 
 Widget _app(Widget home) => MaterialApp(home: home);
@@ -34,6 +36,23 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
       expect(tester.widget<FadeTransition>(fade).opacity.value, 1.0);
+    });
+  });
+
+  group('Part 3 · explicit and staggered', () {
+    testWidgets('Forward for one second shows 50 %', (tester) async {
+      await tester.pumpWidget(_app(const ExplicitDemo()));
+      await tester.tap(find.text('Forward'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('50 %'), findsOneWidget);
+    });
+
+    testWidgets('staggered box ends 200 wide', (tester) async {
+      await tester.pumpWidget(_app(const StaggeredDemo()));
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byKey(const Key('stagger-box'))).width, 200);
     });
   });
 
