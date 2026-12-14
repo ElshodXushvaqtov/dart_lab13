@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_lab/demos/animated_list_demo.dart';
 import 'package:motion_lab/demos/explicit_demo.dart';
+import 'package:motion_lab/demos/hero_demo.dart';
 import 'package:motion_lab/demos/implicit_demo.dart';
+import 'package:motion_lab/demos/shopping_list_demo.dart';
 import 'package:motion_lab/demos/staggered_demo.dart';
 import 'package:motion_lab/main.dart';
 
@@ -53,6 +56,40 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
       expect(tester.getSize(find.byKey(const Key('stagger-box'))).width, 200);
+    });
+  });
+
+  group('Part 4 · Hero and lists', () {
+    testWidgets('AnimatedList adds Item 4, then removes it', (tester) async {
+      await tester.pumpWidget(_app(const AnimatedListDemo()));
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.text('Item 4'), findsOneWidget);
+
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.delete).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Item 4'), findsNothing);
+    });
+
+    testWidgets('tapping the first Hero box opens box-0', (tester) async {
+      await tester.pumpWidget(_app(const HeroDemo()));
+      await tester.tap(find.byKey(const Key('box-0')));
+      await tester.pumpAndSettle();
+      expect(find.text('box-0'), findsOneWidget);
+    });
+
+    testWidgets('shopping list adds a typed item and updates the count', (tester) async {
+      await tester.pumpWidget(_app(const ShoppingListDemo()));
+      expect(find.text('4 items'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'Coffee, 250 g');
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+      expect(find.text('Coffee'), findsOneWidget);
+      expect(find.text('250 g'), findsOneWidget);
+      expect(find.text('5 items'), findsOneWidget);
     });
   });
 
